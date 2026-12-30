@@ -32,6 +32,17 @@ local themes = {
 	{ "Boo", { theme = "boo", lua_loc = "config.colorschemes.lualine_themes.boo" } },
 	{ "Moonlight", { theme = "moonlight", lua_loc = "config.colorschemes.lualine_themes.moonlight" } },
 	{ "XCode", { theme = "xcode", lua_loc = "config.colorschemes.lualine_themes.xcode" } },
+	---
+	{ "Aurora", { theme = "aurora", lua_loc = "config.colorschemes.lualine_themes.aurora" } },
+	{ "Terracotta", { theme = "terracotta", lua_loc = "config.colorschemes.lualine_themes.terracotta" } },
+	{ "Voidrunner", { theme = "voidrunner", lua_loc = "config.colorschemes.lualine_themes.voidrunner" } },
+	{ "Cyberpunk", { theme = "cyberpunk", lua_loc = "config.colorschemes.lualine_themes.cyberpunk" } },
+	{ "Thinkpad", { theme = "thinkpad", lua_loc = "config.colorschemes.lualine_themes.thinkpad" } },
+	{ "Military", { theme = "military", lua_loc = "config.colorschemes.lualine_themes.military" } },
+	{ "Roman", { theme = "roman", lua_loc = "config.colorschemes.lualine_themes.roman" } },
+	{ "Medieval", { theme = "medieval", lua_loc = "config.colorschemes.lualine_themes.medieval" } },
+	{ "Steampunk", { theme = "steampunk", lua_loc = "config.colorschemes.lualine_themes.steampunk" } },
+	{ "Sakura", { theme = "sakura", lua_loc = "config.colorschemes.lualine_themes.sakura" } },
 }
 
 -- create cmds from themes (colorscheme + lualine)
@@ -45,7 +56,10 @@ end
 
 -- Remove SignColumn background + carats in StatusLine
 vim.cmd([[
-  autocmd Colorscheme * highlight SignColumn guibg=NONE | highlight StatusLine gui=bold | highlight LineNr guibg=NONE | highlight StatusLineNC gui=italic | set background=dark
+  augroup user_colorscheme
+    autocmd!
+    autocmd ColorScheme * highlight SignColumn guibg=NONE | highlight StatusLine gui=bold | highlight LineNr guibg=NONE | highlight StatusLineNC gui=italic | set background=dark
+  augroup END
 ]])
 
 -- Sonokai
@@ -89,15 +103,6 @@ if status then
 			functions = { bold = true },
 		},
 	})
-	-- Set colorscheme to NeoSolarized
-	vim.cmd([[
-   try
-        colorscheme NeoSolarized
-    catch
-        colorscheme default
-        set background=dark
-    endtry
-]])
 end
 
 -- Material

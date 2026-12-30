@@ -26,7 +26,7 @@ map("x", "`", "~")
 
 -- exit search highlight + exit lsp window
 -- map("n", "<ESC>", ":noh<CR>:lua require('notify').dismiss()<CR>jk")
-map("n", "<ESC>", ":noh<CR>")
+map("n", "<ESC>", "<cmd>noh<CR>")
 
 -- enter key behavior
 map("n", "<CR>", "O<ESC>j")
@@ -61,7 +61,6 @@ map("n", "D", '"_d$') -- delete to end of line
 map("n", "dC", '"_d$a') -- delete to end of line & insert
 map("n", "cd", 'cc<ESC>"_dd') -- copy text & delete line
 map("n", "dc", '^"_d$i') -- delete line & insert
-map("n", "dc", '^"_d$i') -- delete line & insert
 map("n", "<Leader>p", "i <ESC>P") -- paste before word
 
 -- remap go to column #
@@ -93,10 +92,10 @@ map("x", "L", "$")
 map("n", "<Leader><BS>", "F.w")
 
 -- save & quit
-map("n", "<C-s>", ":w!<CR>")
-map("n", "<Leader><Leader>s", ":w!<CR>")
-map("i", "<C-s>", "<C-o>:w!<CR>")
-map("n", "Q", ":q<CR>")
+map("n", "<C-s>", "<cmd>w!<CR>")
+map("n", "<Leader><Leader>s", "<cmd>w!<CR>")
+map("i", "<C-s>", "<cmd>w!<CR>")
+map("n", "Q", "<cmd>q<CR>")
 
 -- select all
 map("n", "<Leader>a", "ggVG")
@@ -116,8 +115,8 @@ map("n", "<C-b>", "ge")
 map("n", "U", "<C-r>")
 
 -- toggle relative mode for line numbers
-map("n", "@", ":set relativenumber!<CR>")
-map("x", "@", ":set relativenumber!<CR>")
+map("n", "@", "<cmd>set relativenumber!<CR>")
+map("x", "@", "<cmd>set relativenumber!<CR>")
 
 -- highlight all words under cursor
 map("n", "$", "*")
@@ -151,15 +150,15 @@ map("n", "<A-Right>", "<C-w><")
 -- Buffers & Tabs -----------------------------------------
 
 -- create/close buffer
-map("n", "<Leader><Tab>", ":enew<CR>")
-map("n", "qq", ":bd<CR>")
+map("n", "<Leader><Tab>", "<cmd>enew<CR>")
+map("n", "qq", "<cmd>bd<CR>")
 
 -- next/previous buffer
-map("n", "<Tab>", ":bnext<CR>")
-map("n", "<S-Tab>", ":bprevious<CR>")
+map("n", "<Tab>", "<cmd>bnext<CR>")
+map("n", "<S-Tab>", "<cmd>bprevious<CR>")
 
 -- create new tab
-map("n", "*", ":tabnew<CR>")
+map("n", "*", "<cmd>tabnew<CR>")
 
 -- next/previous tab
 map("n", ")", "gt")
@@ -171,11 +170,8 @@ map("n", "<", "<<")
 map("x", ">", ">gv")
 map("x", "<", "<gv")
 
--- reload vim with saved settings
-map("n", "<Leader>\\", ":source<CR>")
-
 -- spell checker toggle
-map("n", "<Leader>s", ":set spell!<CR>")
+map("n", "<Leader>s", "<cmd>set spell!<CR>")
 
 -- COMMAND MODE WILDMENU >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
@@ -245,7 +241,7 @@ end
 local status = pcall(require, "neo-tree")
 if status then
 	---
-	map("n", "|", ":NeoTreeRevealToggle<CR>")
+	map("n", "|", "<cmd>NeoTreeRevealToggle<CR>")
 	---
 end
 
@@ -254,7 +250,7 @@ end
 local status = pcall(require, "nvim-tree")
 if status then
 	---
-	map("n", "\\", ":NeoTreeClose<CR>:NvimTreeToggle<CR>")
+	map("n", "\\", "<cmd>NeoTreeClose<CR><cmd>NvimTreeToggle<CR>")
 	---
 end
 
@@ -275,9 +271,9 @@ end
 local status = pcall(require, "nvim_comment")
 if status then
 	---
-	map("n", "<C-/>", ":CommentToggle<CR>")
+	map("n", "<C-/>", "<cmd>CommentToggle<CR>")
 	map("x", "<C-/>", [[:'<, '>CommentToggle<CR>gv]])
-	map("n", "<C-_>", ":CommentToggle<CR>")
+	map("n", "<C-_>", "<cmd>CommentToggle<CR>")
 	map("x", "<C-_>", [[:'<, '>CommentToggle<CR>gv]])
 	---
 end
@@ -287,10 +283,10 @@ end
 local status = pcall(require, "move")
 if status then
 	---
-	map("n", "<A-j>", ":MoveLine(1)<CR>") -- move line up/down
-	map("n", "<A-k>", ":MoveLine(-1)<CR>")
-	map("n", "<A-h>", ":MoveHChar(-1)<CR>") -- move char left/right
-	map("n", "<A-l>", ":MoveHChar(1)<CR>")
+	map("n", "<A-j>", "<cmd>MoveLine(1)<CR>") -- move line up/down
+	map("n", "<A-k>", "<cmd>MoveLine(-1)<CR>")
+	map("n", "<A-h>", "<cmd>MoveHChar(-1)<CR>") -- move char left/right
+	map("n", "<A-l>", "<cmd>MoveHChar(1)<CR>")
 	---
 	map("v", "<A-j>", ":MoveBlock(1)<CR>") -- move block up/down
 	map("v", "<A-k>", ":MoveBlock(-1)<CR>")
@@ -386,28 +382,28 @@ end
 pcall(
 	vim.cmd,
 	[[
-    nnoremap sf :Telescope find_files<CR>
-    call arpeggio#map('n','','0','sf',':Telescope find_files<CR>')
+    nnoremap sf <cmd>Telescope find_files<CR>
+    call arpeggio#map('n','','0','sf','<cmd>Telescope find_files<CR>')
   ]]
 )
 pcall(
 	vim.cmd,
 	[[
-    nnoremap <silent> <leader>df :Telescope dap frames<CR>
-    nnoremap <silent> <leader>dt :Telescope dap list_breakpoints<CR>
+    nnoremap <silent> <leader>df <cmd>Telescope dap frames<CR>
+    nnoremap <silent> <leader>dt <cmd>Telescope dap list_breakpoints<CR>
   ]]
 )
 pcall(
 	vim.cmd,
 	[[
-    nnoremap <silent> s; :Noice telescope<CR>
+    nnoremap <silent> s; <cmd>Noice telescope<CR>
   ]]
 )
 pcall(
 	vim.cmd,
 	[[
-    nnoremap <silent> s' :Telescope neoclip<CR>
-    call arpeggio#map('n','','0',"s'",':Telescope neoclip<CR>')
+    nnoremap <silent> s' <cmd>Telescope neoclip<CR>
+    call arpeggio#map('n','','0',"s'",'<cmd>Telescope neoclip<CR>')
   ]]
 )
 
@@ -416,8 +412,8 @@ pcall(
 pcall(
 	vim.cmd,
 	[[
-    call arpeggio#map('n','s','0','jk',":lua require('neoscroll').scroll(0.25, true, 250)<CR>")
-    call arpeggio#map('n','s','0','kl',":lua require('neoscroll').scroll(-0.25, true, 250)<CR>")
+    call arpeggio#map('n','s','0','jk',"<cmd>lua require('neoscroll').scroll(0.25, true, 250)<CR>")
+    call arpeggio#map('n','s','0','kl',"<cmd>lua require('neoscroll').scroll(-0.25, true, 250)<CR>")
   ]]
 )
 
@@ -426,8 +422,8 @@ pcall(
 pcall(
 	vim.cmd,
 	[[
-    call arpeggio#map('n','s','0','we',':FzfLua files<CR>')
-    call arpeggio#map('n','s','0','qw',':FzfLua grep<CR>')
+    call arpeggio#map('n','s','0','we','<cmd>FzfLua files<CR>')
+    call arpeggio#map('n','s','0','qw','<cmd>FzfLua grep<CR>')
   ]]
 )
 
@@ -445,10 +441,10 @@ pcall(
 pcall(
 	vim.cmd,
 	[[
-    nnoremap <silent> f <plug>ExtendedFtSearchFForward
-    nnoremap <silent> F <plug>ExtendedFtSearchFBackward
-    nnoremap <silent> t <plug>ExtendedFtSearchTForward
-    nnoremap <silent> T <plug>ExtendedFtSearchTBackward
+    nmap <silent> f <Plug>ExtendedFtSearchFForward
+    nmap <silent> F <Plug>ExtendedFtSearchFBackward
+    nmap <silent> t <Plug>ExtendedFtSearchTForward
+    nmap <silent> T <Plug>ExtendedFtSearchTBackward
   ]]
 )
 
@@ -458,7 +454,7 @@ pcall(
 	vim.cmd,
 	[[
     "visual select to beginning/end of paragraph
-    call arpeggio#map('n','s','0','sj',":call QuickMove_Down('n')<CR>")
+    call arpeggio#map('n','s','0','sj',"<cmd>call QuickMove_Down('n')<CR>")
     call arpeggio#map('x','s','0','sj',":call QuickMove_Down('x')<CR>")
     call arpeggio#map('n','s','0','sk',"V{w")
     call arpeggio#map('x','s','0','sk',"{{wwb")
@@ -474,7 +470,7 @@ pcall(
     call arpeggio#map('n','s','0','sh','v^')
     call arpeggio#map('x','s','0','sl','v$h')
 
-    pall arpeggio#map('x','s','0','sh','v^')
+    call arpeggio#map('x','s','0','sh','v^')
   ]]
 )
 

@@ -39,7 +39,11 @@ return {
       vim.api.nvim_buf_set_keymap(0, "t", "<C-l>", [[<C-\><C-n><C-W>l]], opts)
     end
 
-    vim.cmd("autocmd! TermOpen term://* lua set_terminal_keymaps()")
+    vim.api.nvim_create_autocmd("TermOpen", {
+      group = vim.api.nvim_create_augroup("user_term_keymaps", { clear = true }),
+      pattern = "term://*",
+      callback = set_terminal_keymaps,
+    })
 
     -- Terminal Apps >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
@@ -53,12 +57,12 @@ return {
       lazygit:toggle()
     end
 
-    vim.keymap.set("n", "sg", ":lua _LAZYGIT_TOGGLE()<CR>", { noremap = true, silent = true })
+    vim.keymap.set("n", "sg", "<cmd>lua _LAZYGIT_TOGGLE()<CR>", { noremap = true, silent = true })
     pcall(
       vim.cmd,
       [[
-      call arpeggio#map('n','','0','sg',':lua _LAZYGIT_TOGGLE()<CR>')
-      call arpeggio#map('n','','0','gs',':lua _LAZYGIT_TOGGLE()<CR>')
+      call arpeggio#map('n','','0','sg','<cmd>lua _LAZYGIT_TOGGLE()<CR>')
+      call arpeggio#map('n','','0','gs','<cmd>lua _LAZYGIT_TOGGLE()<CR>')
       ]]
     )
 
@@ -68,12 +72,12 @@ return {
       ranger:toggle()
     end
 
-    vim.keymap.set("n", "sr", ":lua _RANGER_TOGGLE()<CR>", { noremap = true, silent = true })
+    vim.keymap.set("n", "sr", "<cmd>lua _RANGER_TOGGLE()<CR>", { noremap = true, silent = true })
     pcall(
       vim.cmd,
       [[
-      call arpeggio#map('n','','0','sr',':lua _RANGER_TOGGLE()<CR>')
-      call arpeggio#map('n','','0','rs',':lua _RANGER_TOGGLE()<CR>')
+      call arpeggio#map('n','','0','sr','<cmd>lua _RANGER_TOGGLE()<CR>')
+      call arpeggio#map('n','','0','rs','<cmd>lua _RANGER_TOGGLE()<CR>')
       ]]
     )
   end

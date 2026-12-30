@@ -2,6 +2,7 @@ return {
 	{
 		"L3MON4D3/LuaSnip",
 		cond = true,
+		lazy = true, -- loaded by nvim-cmp on InsertEnter
 		dependencies = {
 			"rafamadriz/friendly-snippets",
 			config = function()
@@ -20,10 +21,11 @@ return {
 			enable_autosnippets = true,
 			store_selection_keys = "<Tab>",
 			ft_func = function()
-				return vim.split(vim.bo.filetype, ".", true)
+				return vim.split(vim.bo.filetype, ".", { plain = true })
 			end,
 		},
-		config = function()
+		config = function(_, opts)
+			require("luasnip").setup(opts)
 			-- load snippets from directory ---------------------------
 			local snippet_dir = "~/.config/nvim/lua/plugins/luasnip/snippets/"
 			require("luasnip.loaders.from_lua").load({ paths = snippet_dir })

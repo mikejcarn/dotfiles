@@ -1,5 +1,6 @@
 return {
 	"ibhagwan/fzf-lua", -- requires fzf
+	cmd = "FzfLua",
 	config = function()
 		local opts = { noremap = true, silent = true }
 		require("fzf-lua").setup({

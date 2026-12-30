@@ -21,29 +21,29 @@ return {
     "windwp/nvim-ts-autotag", 
     config = true 
   },
-  {
-    "HiPhish/rainbow-delimiters.nvim",
-    config = function()
-      local rainbow_delimiters = require("rainbow-delimiters")
-      vim.g.rainbow_delimiters = {
-        strategy = {
-          [""] = rainbow_delimiters.strategy["global"],
-          vim = rainbow_delimiters.strategy["local"],
-          html = rainbow_delimiters.strategy["local"],
-        },
-        query = {
-          [""] = "rainbow-delimiters",
-        },
-        highlight = {
-          "RainbowDelimiterYellow",
-          "RainbowDelimiterBlue",
-          "RainbowDelimiterOrange",
-          "RainbowDelimiterGreen",
-          "RainbowDelimiterCyan",
-          "RainbowDelimiterViolet",
-          "RainbowDelimiterRed",
-        },
-      }
-    end,
-  },
+  -- {
+  --   "HiPhish/rainbow-delimiters.nvim",
+  --   config = function()
+  --     local rainbow_delimiters = require("rainbow-delimiters")
+  --     vim.g.rainbow_delimiters = {
+  --       strategy = {
+  --         [""] = rainbow_delimiters.strategy["global"],
+  --         vim = rainbow_delimiters.strategy["local"],
+  --         html = rainbow_delimiters.strategy["local"],
+  --       },
+  --       query = {
+  --         [""] = "rainbow-delimiters",
+  --       },
+  --       highlight = {
+  --         "RainbowDelimiterYellow",
+  --         "RainbowDelimiterBlue",
+  --         "RainbowDelimiterOrange",
+  --         "RainbowDelimiterGreen",
+  --         "RainbowDelimiterCyan",
+  --         "RainbowDelimiterViolet",
+  --         "RainbowDelimiterRed",
+  --       },
+  --     }
+  --   end,
+  -- },
 }

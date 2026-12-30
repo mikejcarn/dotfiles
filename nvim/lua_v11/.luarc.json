@@ -1,0 +1,10 @@
+{
+    "workspace.library": [
+        "/home/mjc/.config/nvim",
+        "/home/mjc/.local/share/nvim/lazy/lazy.nvim",
+        "/usr/share/nvim/runtime",
+        "/usr/lib/nvim",
+        "/home/mjc/.local/state/nvim/lazy/readme",
+        "${3rd}/luassert/library"
+    ]
+}

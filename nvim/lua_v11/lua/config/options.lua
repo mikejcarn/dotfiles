@@ -49,7 +49,6 @@ local options = {
 	scrolloff = 0,
 	sidescrolloff = 0,
 	---
-	ls = 0,
 	ch = 0,
 }
 
@@ -63,5 +62,10 @@ vim.opt.shortmess:append({ I = true })
 
 -- VimScript Settings >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
-vim.cmd("autocmd BufEnter * set formatoptions-=cro")
-vim.cmd("autocmd BufEnter * setlocal formatoptions-=cro")
+-- stop auto-inserting comment leaders (ftplugins re-add these, so reapply per buffer)
+vim.api.nvim_create_autocmd("BufEnter", {
+	group = vim.api.nvim_create_augroup("user_formatoptions", { clear = true }),
+	callback = function()
+		vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+	end,
+})

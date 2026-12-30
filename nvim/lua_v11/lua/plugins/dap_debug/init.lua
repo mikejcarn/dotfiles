@@ -2,7 +2,7 @@ return {
   "mfussenegger/nvim-dap",
   dependencies = {
     { "theHamsta/nvim-dap-virtual-text", opts = { commented = false } },
-    { "rcarriga/nvim-dap-ui",            config = true },
+    { "rcarriga/nvim-dap-ui", dependencies = { "nvim-neotest/nvim-nio" }, config = true },
     "nvim-telescope/telescope-dap.nvim",
   },
   config = function()

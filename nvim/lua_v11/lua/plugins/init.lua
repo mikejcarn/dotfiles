@@ -162,7 +162,7 @@ return {
 	-- Coding -----------------------------------------------
 	{ "windwp/nvim-autopairs", config = true },
 	{
-		"norcalli/nvim-colorizer.lua",
+		"catgoose/nvim-colorizer.lua",
 		config = function()
 			require("colorizer").setup()
 		end,
