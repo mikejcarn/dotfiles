@@ -2,7 +2,6 @@ return {
 	"nvim-telescope/telescope.nvim",
 	cmd = "Telescope",
   cond = true,
-	version = "0.1.x",
 	dependencies = { { "nvim-lua/plenary.nvim" }, {
 	"AckslD/nvim-neoclip.lua", -- requires xclip (clipboard)
 	opts = {

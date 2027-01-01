@@ -47,7 +47,7 @@ local function lsp_keymaps(bufnr)
 	map("gi", vim.diagnostic.open_float)
 
 	vim.api.nvim_buf_create_user_command(bufnr, "Format", function()
-		vim.lsp.buf.format({ async = true })
+		require("conform").format({ async = true, lsp_format = "fallback" })
 	end, {})
 end
 

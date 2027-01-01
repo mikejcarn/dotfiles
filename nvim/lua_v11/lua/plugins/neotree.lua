@@ -1,7 +1,7 @@
 return {
 	"nvim-neo-tree/neo-tree.nvim",
 	cond = true,
-	version = "v2.*",
+	branch = "v3.x",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
 		"nvim-tree/nvim-web-devicons", -- not strictly required, but recommended
@@ -9,7 +9,8 @@ return {
 	},
 	opts = {
 		close_if_last_window = false,
-		follow_current_file = true,
+		-- (the old top-level `follow_current_file = true` was never read by neo-tree, so following stayed off;
+		--  to turn it on: filesystem = { follow_current_file = { enabled = true } })
 		use_popups_for_input = true,
 		popup_border_style = "rounded",
 		hide_root_node = true,
@@ -35,7 +36,7 @@ return {
 			window = {
 				mappings = {
 					["/"] = "filter_on_submit",
-					["<ESC>"] = "clear_filter",
+					["<esc>"] = "clear_filter", -- lowercase so it replaces v3's default "<esc>" (cancel) instead of competing with it
 					["'"] = { "toggle_preview", config = { use_float = true } },
 					-- ["<ESC>"] = "revert_preview",
 					--

@@ -15,14 +15,6 @@ return {
 			local cmp = require("cmp")
 			local luasnip = require("luasnip")
 
-			-- helper function
-			local check_backspace = function()
-				local col = vim.fn.col(".") - 1
-				return col == 0 or vim.fn.getline("."):sub(col, col):match("%s")
-			end
-
-			-----------------------------------------------------------
-
 			-- define icons
 			local icons = {
 				Text = "",
@@ -88,8 +80,6 @@ return {
 							cmp.select_next_item()
 						elseif luasnip.expandable() then
 							luasnip.expand()
-						elseif check_backspace() then
-							fallback()
 						else
 							fallback()
 						end
@@ -113,7 +103,6 @@ return {
 				sources = cmp.config.sources({
 					{ name = "nvim_lsp" },
 					{ name = "nvim_lsp_signature_help" },
-					{ name = "nvim_lua" },
 					{ name = "luasnip" },
 					{ name = "path" },
 					{ name = "buffer" },

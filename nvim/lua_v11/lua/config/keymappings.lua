@@ -241,7 +241,7 @@ end
 local status = pcall(require, "neo-tree")
 if status then
 	---
-	map("n", "|", "<cmd>NeoTreeRevealToggle<CR>")
+	map("n", "|", "<cmd>Neotree toggle reveal<CR>")
 	---
 end
 
@@ -250,7 +250,7 @@ end
 local status = pcall(require, "nvim-tree")
 if status then
 	---
-	map("n", "\\", "<cmd>NeoTreeClose<CR><cmd>NvimTreeToggle<CR>")
+	map("n", "\\", "<cmd>Neotree close<CR><cmd>NvimTreeToggle<CR>")
 	---
 end
 
